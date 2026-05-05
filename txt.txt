@@ -1,0 +1,68 @@
+Inserir no Terminal(Bash)
+npm init -y
+Isso cria o package.json
+
+npm install express
+Isso cria a pasta node_modules
+
+node app.js
+Roda a API (app.js vai ser o nome do file da API)
+
+
+
+
+No Insomnia:
+Se atentar nas ordens das pastas no VScode para executar tudo certo no Insomnia 
+Passo a passo:
+Crie uma requisição (ex: POST)
+Coloque a URL:
+http://localhost:3000/clientes
+Agora olha no meio da tela do Insomnia 
+Vai ter abas tipo:
+Params
+Headers
+Body  (é aqui!)
+
+Depois:
+
+Selecione:
+JSON
+
+Cole o JSON aqui:
+{
+  "cpfCnpj": "12345678900",
+  "tipoPessoa": "F",
+  "nome": "Herian Souza",
+  "email": "herian@email.com",
+  "dataNascimento": "2000-05-10"
+}
+
+Se tudo estiver certo:
+
+resposta 201
+retorna o cliente
+
+O body da requisição é enviado no formato JSON e contém os dados do cliente, sendo acessado no backend através do req.body
+
+2. Testa LISTAR (GET)
+GET http://localhost:3000/clientes
+
+👉 Deve aparecer o cliente que você criou.
+
+🔍 3. Testa BUSCAR
+GET http://localhost:3000/clientes/12345678900
+✏️ 4. Testa UPDATE
+PUT http://localhost:3000/clientes/12345678900
+
+Body:
+
+{
+  "nome": "Nome Atualizado"
+}
+
+👉 Ele mantém o resto e altera só o nome.
+
+❌ 5. Testa DELETE
+DELETE http://localhost:3000/clientes/12345678900
+
+👉 Depois disso, se você listar → não deve aparecer mais.
